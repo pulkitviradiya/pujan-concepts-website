@@ -12,6 +12,6 @@ Then open `http://localhost:4173`.
 
 ## Before publishing
 
-Confirm the company description, focus areas, and `hello@pujanconcepts.in` address in `index.html`. These are draft content until the business details and mailbox are confirmed.
+Confirm the final company description, a dedicated company contact address, Heli Viradiya's profile details, and the legal/company details to display. The current site links to Pulkit Viradiya's contact page until a company contact channel is confirmed.
 
 The `vercel.json` file is ready for the later GitHub-to-Vercel setup. Deployment and domain configuration are deferred.
