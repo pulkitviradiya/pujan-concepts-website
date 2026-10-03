@@ -62,6 +62,7 @@ button { font: inherit; }
 .about h2 { margin: 0; font-size: clamp(46px, 6.2vw, 92px); line-height: 1.03; letter-spacing: -.055em; font-weight: 500; }
 .about-copy { border-top: 1px solid rgba(242,239,232,.25); padding-top: 24px; }
 .about-copy p { margin: 0 0 20px; font-size: 15px; line-height: 1.75; color: rgba(242,239,232,.72); }
+.about-copy .company-detail { margin-top: 30px; color: var(--acid); font-size: 11px; text-transform: uppercase; letter-spacing: .12em; }
 .statement-band { width: calc(100% + 14vw); margin-left: -7vw; overflow: hidden; border-top: 1px solid rgba(242,239,232,.18); padding: 35px 0; }
 .statement-track { display: flex; width: max-content; align-items: center; animation: marquee 22s linear infinite; }
 .statement-track span { font-family: var(--serif); font-style: italic; font-size: clamp(32px, 4vw, 60px); white-space: nowrap; }
