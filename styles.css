@@ -136,6 +136,26 @@ button { font: inherit; }
 .legal-copy a { text-decoration: underline; text-underline-offset: 3px; }
 .legal-note { padding: 20px; background: var(--paper-warm); border-left: 3px solid var(--orange); }
 
+.careers-main { padding-top: 80px; }
+.careers-hero { display: grid; grid-template-columns: 1.35fr .65fr; min-height: 680px; overflow: hidden; background: var(--ink); color: var(--paper); }
+.careers-hero-copy { display: flex; flex-direction: column; justify-content: center; padding: 90px 7vw 100px; }
+.careers-hero h1 { margin: 0 0 35px; font-size: clamp(62px, 8vw, 120px); font-weight: 500; line-height: .9; letter-spacing: -.065em; }
+.careers-hero h1 em, .careers-openings h2 em { color: var(--orange); font-family: var(--serif); font-weight: 500; }
+.careers-hero-copy > p:last-child { max-width: 580px; margin: 0; color: rgba(242,239,232,.75); font-size: clamp(16px, 1.6vw, 20px); line-height: 1.7; }
+.careers-hero-art { position: relative; display: grid; place-items: center; min-height: 460px; overflow: hidden; background: var(--acid); color: var(--ink); }
+.careers-ring { position: absolute; width: 115%; aspect-ratio: 1; border: 1px solid currentColor; border-radius: 50%; opacity: .5; }
+.careers-ring-inner { width: 68%; }
+.careers-art-mark { position: relative; display: grid; place-items: center; width: 38%; aspect-ratio: 1; border-radius: 50%; background: var(--ink); color: var(--acid); font-family: var(--serif); font-style: italic; font-size: clamp(55px, 7vw, 105px); }
+.careers-openings { padding: 115px 7vw 140px; }
+.careers-openings-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 10vw; margin-top: 75px; padding-top: 32px; border-top: 1px solid var(--line); }
+.careers-openings h2 { margin: 0; font-size: clamp(52px, 6vw, 90px); font-weight: 500; line-height: 1; letter-spacing: -.055em; }
+.careers-openings-copy p { max-width: 590px; margin: 0 0 24px; color: rgba(23,60,53,.78); font-size: 15px; line-height: 1.8; }
+.careers-mail-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 50px; margin: 12px 0 35px; padding: 16px 20px; border: 1px solid var(--ink); border-radius: 99px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; transition: background .25s, color .25s; }
+.careers-mail-link:hover { background: var(--ink); color: var(--paper); }
+.careers-mail-link span { font-size: 20px; line-height: 1; }
+.careers-openings-copy .careers-privacy { margin: 0; font-size: 12px; }
+.careers-privacy a { text-decoration: underline; text-underline-offset: 3px; }
+
 .reveal { opacity: 0; transform: translateY(25px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
 .reveal.in-view { opacity: 1; transform: none; }
 
@@ -173,6 +193,12 @@ button { font: inherit; }
   .legal-hero { grid-template-columns: 1fr; gap: 35px; padding-bottom: 55px; }
   .legal-content { grid-template-columns: 1fr; gap: 45px; padding-top: 55px; }
   .legal-toc { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 30px; border-bottom: 1px solid var(--line); }
+  .careers-main { padding-top: 70px; }
+  .careers-hero { grid-template-columns: 1fr; }
+  .careers-hero-copy { padding: 85px 24px 95px; }
+  .careers-hero-art { min-height: 350px; }
+  .careers-openings { padding: 90px 24px 105px; }
+  .careers-openings-grid { grid-template-columns: 1fr; gap: 40px; margin-top: 60px; }
 }
 
 @media (max-width: 480px) {
@@ -186,6 +212,9 @@ button { font: inherit; }
   .footer-brand .brand-name { display: none; }
   .legal-hero h1 { font-size: 15vw; }
   .legal-toc { grid-template-columns: 1fr; }
+  .careers-hero h1 { font-size: 15vw; }
+  .careers-art-mark { width: 33%; font-size: 60px; }
+  .careers-openings h2 { font-size: 13vw; }
 }
 
 @media (prefers-reduced-motion: reduce) {
