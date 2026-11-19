@@ -17,3 +17,5 @@ Confirm the final company description, Heli Viradiya's profile details, and any 
 The `vercel.json` file is ready for the later GitHub-to-Vercel setup. Deployment and domain configuration are deferred.
 
 The site includes Terms of Use, Privacy Policy, Cookie Policy, and General Disclaimer pages. These drafts describe the current informational website and should receive professional legal review before launch or before adding transactions, forms, analytics, advertising, accounts, or payments.
+
+The Newsletter page is a public collection of short company and brand updates. It has no subscription form or email collection. Add new notes directly in `newsletter.html`, with a publication date and a source link when a note refers to a separate brand website.
