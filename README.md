@@ -20,7 +20,11 @@ Vercel project: `pujan-concepts-website` (Hobby plan). The `vercel.json` file se
 
 The site includes Terms of Use, Privacy Policy, Cookie Policy, and General Disclaimer pages. These drafts describe the current informational website and should receive professional legal review before launch or before adding transactions, forms, analytics, advertising, accounts, or payments.
 
-The Newsletter page is a public collection of short company and brand updates. It has no subscription form or email collection. Add new notes directly in `newsletter.html`, with a publication date and a source link when a note refers to a separate brand website.
+The Newsletter page is a public collection of short company and brand updates. It has no subscription form or email collection. Add each new note in two places: `newsletter.html` (newest first, with a publication date and a source link when a note refers to a separate brand website) and the RSS feed `newsletter.xml` (a new `<item>` at the top, and update `lastBuildDate`).
+
+The Work with us page (`work-with-us.html`) points building owners, operators and suppliers to the P.S. Coffee partnership pages, and other enquiries to the company email.
+
+Website analytics use Vercel Web Analytics (no cookies). The script is `/_vercel/insights/script.js` on every page, and Analytics must be enabled in the Vercel project. The privacy and cookie policies describe it.
 
 The Careers page mirrors the P.S. Coffee role tracks as cards that link to the matching sections of https://www.pscoffee.in/join (anchors `#baristas`, `#operations`, `#specialists`, `#founders`, `#investors`, `#trade`). That page cannot be embedded because it sends `X-Frame-Options: DENY`. Update the cards here when P.S. Coffee changes its roles.
 

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Pujan Concepts Newsletter</title>
+    <link>https://www.pujanconcepts.in/newsletter</link>
+    <atom:link href="https://www.pujanconcepts.in/newsletter.xml" rel="self" type="application/rss+xml" />
+    <description>Small updates on Pujan Concepts Private Limited and the food and beverage brands we build.</description>
+    <language>en-in</language>
+    <lastBuildDate>Thu, 19 Nov 2026 00:00:00 +0530</lastBuildDate>
+    <image>
+      <url>https://www.pujanconcepts.in/assets/icon-192.png</url>
+      <title>Pujan Concepts Newsletter</title>
+      <link>https://www.pujanconcepts.in/newsletter</link>
+    </image>
+    <item>
+      <title>Meet our first brand: P.S. Coffee</title>
+      <link>https://www.pujanconcepts.in/newsletter#first-brand</link>
+      <guid isPermaLink="true">https://www.pujanconcepts.in/newsletter#first-brand</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0530</pubDate>
+      <category>Brand note</category>
+      <description>P.S. Coffee is the first brand in the Pujan Concepts family. It is built around specialty coffee, matcha, and everyday moments. Explore the brand directly for its own updates and details at https://www.pscoffee.in/.</description>
+    </item>
+    <item>
+      <title>A new home for food and beverage ideas</title>
+      <link>https://www.pujanconcepts.in/newsletter#company-begins</link>
+      <guid isPermaLink="true">https://www.pujanconcepts.in/newsletter#company-begins</guid>
+      <pubDate>Wed, 16 Sep 2026 00:00:00 +0530</pubDate>
+      <category>Company note</category>
+      <description>Pujan Concepts Private Limited was incorporated on 16 September 2026. The company is focused on developing and operating brands in food and beverages, beginning with P.S. Coffee.</description>
+    </item>
+  </channel>
+</rss>
