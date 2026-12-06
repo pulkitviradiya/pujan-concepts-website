@@ -12,7 +12,9 @@ Then open `http://localhost:4173`.
 
 ## Open items
 
-Add the registered office address and a contact phone number to the footer and legal pages (company websites in India should show the name, registered office address, CIN, phone, and email). Confirm the final company description and Heli Viradiya's profile details. The registered email is `pujanconcepts@gmail.com`, the incorporation date is 16 September 2026, and the CIN is `U56302GJ2026PTC183711`.
+Add the registered office address and a contact phone number to the footer and legal pages (company websites in India should show the name, registered office address, CIN, phone, and email). Confirm the final company description.
+
+Directors: Heli Viradiya is shown by name and title only ("Director"). Do not add a bio, photo, profile link, or other personal details for her. The registered email is `pujanconcepts@gmail.com`, the incorporation date is 16 September 2026, and the CIN is `U56302GJ2026PTC183711`.
 
 Vercel project: `pujan-concepts-website` (Hobby plan). The `vercel.json` file sets clean URLs, security headers, and long caching for `/assets`.
 
