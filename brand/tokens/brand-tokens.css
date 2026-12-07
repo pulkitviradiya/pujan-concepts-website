@@ -1,0 +1,33 @@
+/* Pujan Concepts brand tokens v1.1. Source: brand/tokens/PujanConcepts_Design_Tokens_v1.1.json */
+/* Fonts: load from Google Fonts in every page head:
+   <link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wdth,wght@75..125,300..700&family=Anek+Latin:wdth,wght@75..125,300..700&family=Martian+Mono:wdth,wght@75..112.5,300..700&display=swap" rel="stylesheet" /> */
+:root {
+  /* primary: backgrounds, 60 to 70% of a layout */
+  --blank-page: #f2efe8;   /* main background, never pure white */
+  --draft: #e7e0d3;        /* panels, cards, sections */
+
+  /* secondary: greens */
+  --green-900: #173c35;    /* Launched green: logo, headlines, body text, dark backgrounds */
+  --green-700: #2e5a4e;    /* secondary text, buttons */
+  --green-500: #5b7d70;    /* captions, icons */
+  --green-300: #a7bcb1;    /* lines, quiet fills */
+  --green-100: #dbe5de;    /* tinted sections */
+
+  /* tertiary: orange, under 10% of a layout */
+  --orange-500: #e66c36;   /* the idea dot and highlights only */
+  --orange-600: #b94917;   /* orange text on cream */
+  --orange-200: #f3c3a6;   /* highlight lines */
+  --orange-100: #fae5d8;   /* highlight backgrounds */
+
+  --line: rgba(23, 60, 53, 0.2);
+
+  --font-sans: "Anek Latin", "Martian Mono", sans-serif;          /* everything finished */
+  --font-mono: "Martian Mono", monospace;                        /* labels, concept numbers, stages */
+  --font-gujarati: "Anek Gujarati", "Anek Latin", sans-serif;    /* Gujarati text */
+}
+
+/* type roles */
+.t-display { font-family: var(--font-sans); font-weight: 500; font-size: clamp(48px, 7vw, 96px); letter-spacing: -0.02em; line-height: 1; }
+.t-heading { font-family: var(--font-sans); font-weight: 600; font-size: clamp(22px, 2.4vw, 32px); letter-spacing: -0.01em; }
+.t-body    { font-family: var(--font-sans); font-weight: 400; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.55; }
+.t-label   { font-family: var(--font-mono); font-weight: 500; font-size: 12px; font-stretch: 87.5%; letter-spacing: 0.02em; text-transform: uppercase; }

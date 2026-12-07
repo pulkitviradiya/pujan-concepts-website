@@ -28,4 +28,6 @@ Website analytics use Vercel Web Analytics (no cookies). The script is `/_vercel
 
 The Careers page mirrors the P.S. Coffee role tracks as cards that link to the matching sections of https://www.pscoffee.in/join (anchors `#baristas`, `#operations`, `#specialists`, `#founders`, `#investors`, `#trade`). That page cannot be embedded because it sends `X-Frame-Options: DENY`. Update the cards here when P.S. Coffee changes its roles.
 
-The share image is `assets/og-card.png` (1200 x 630). `assets/og-card.svg` is the source design.
+The share image is `assets/og-card.png` (1200 x 630), taken from `brand/icons/og-card.png`.
+
+Brand identity v1.1 lives in `brand/` (read `brand/BRAND.md` first). It is excluded from deployment by `.vercelignore`. The site serves its own copies of what it needs: logos in `assets/logo/`, icons in `assets/` and `favicon.ico`. Colours and fonts in `styles.css` come from `brand/tokens/brand-tokens.css`.

@@ -1,0 +1,58 @@
+{
+  "$description": "Pujan Concepts Private Limited, design tokens v1.1 (December 2026). Values are final unless marked TO CONFIRM.",
+  "color": {
+    "$type": "color",
+    "primary": {
+      "blank-page": { "$value": "#F2EFE8", "$description": "Cream. Main background. Never pure white." },
+      "draft": { "$value": "#E7E0D3", "$description": "Beige. Panels, cards, sections." }
+    },
+    "green": {
+      "900": { "$value": "#173C35", "$description": "Launched green. Logo, headlines, body text, dark backgrounds." },
+      "700": { "$value": "#2E5A4E", "$description": "Secondary text, buttons." },
+      "500": { "$value": "#5B7D70", "$description": "Captions, icons." },
+      "300": { "$value": "#A7BCB1", "$description": "Lines, quiet fills." },
+      "100": { "$value": "#DBE5DE", "$description": "Tinted sections." }
+    },
+    "orange": {
+      "500": { "$value": "#E66C36", "$description": "The idea. The dot and highlights only. Under 10% of any layout." },
+      "600": { "$value": "#B94917", "$description": "Orange text on cream, when orange text is needed." },
+      "200": { "$value": "#F3C3A6", "$description": "Highlight lines." },
+      "100": { "$value": "#FAE5D8", "$description": "Highlight backgrounds, marker behind a word." }
+    },
+    "line": { "$value": "rgba(23, 60, 53, 0.2)", "$description": "Tile and card borders (Launched green at 20%)." }
+  },
+  "colorShare": {
+    "$description": "Target share of a typical layout, in percent.",
+    "blank-page": 55, "draft": 12, "green-900": 18, "green-700": 4, "green-500": 2, "green-300": 2, "green-100": 2, "orange-500": 3, "orange-100": 2
+  },
+  "font": {
+    "$type": "fontFamily",
+    "sans": { "$value": ["Anek Latin", "Martian Mono", "sans-serif"], "$description": "Primary. Everything finished." },
+    "mono": { "$value": ["Martian Mono", "monospace"], "$description": "Secondary. The working file: numbers, labels, stages." },
+    "gujarati": { "$value": ["Anek Gujarati", "Anek Latin", "sans-serif"], "$description": "Companion for Gujarati text." }
+  },
+  "typography": {
+    "$type": "typography",
+    "display": { "$value": { "fontFamily": "{font.sans}", "fontWeight": 500, "fontSize": "48px to 96px", "letterSpacing": "-0.02em", "lineHeight": 1.0 } },
+    "heading": { "$value": { "fontFamily": "{font.sans}", "fontWeight": 600, "fontSize": "22px to 32px", "letterSpacing": "-0.01em", "lineHeight": "TO CONFIRM" } },
+    "body": { "$value": { "fontFamily": "{font.sans}", "fontWeight": 400, "fontSize": "16px to 18px", "letterSpacing": "0", "lineHeight": 1.55 } },
+    "label": { "$value": { "fontFamily": "{font.mono}", "fontWeight": 500, "fontSize": "11px to 13px", "letterSpacing": "0.02em", "fontStretch": "87.5%", "textTransform": "uppercase" } },
+    "gujarati": { "$value": { "fontFamily": "{font.gujarati}", "$description": "Same weights and sizes as the Latin roles." } }
+  },
+  "radius": {
+    "$type": "dimension",
+    "tile": { "$value": "4px", "$description": "Tiles and panels on the guideline sheets." },
+    "card": { "$value": "6px", "$description": "Business card and share image." },
+    "button": { "$value": "999px", "$description": "Pill buttons (Meet our brand, Connect)." }
+  },
+  "spacing": { "$description": "TO CONFIRM. Sheets use 24px gaps and 64px page margins; no formal scale has been set." },
+  "logoSize": {
+    "$type": "dimension",
+    "logo": { "$value": "240px", "$description": "Full drawing, 240px wide and up." },
+    "logo-small": { "$value": "170px", "$description": "Small drawing, 170 to 240px." },
+    "logo-xsmall": { "$value": "120px", "$description": "Heavier small drawing, 120 to 170px. Below 120px use the symbol." }
+  },
+  "motion": {
+    "logo-reveal": { "$value": "3.2s", "$description": "Five steps: 0.0s all loose takes; 0.8s a and n settle solid; 1.6s j chosen; 2.4s concepts writes itself; 3.2s final logo, the dot may pulse once. Easing TO CONFIRM." }
+  }
+}
