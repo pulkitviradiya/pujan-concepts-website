@@ -385,3 +385,193 @@ mark.todo { padding: 2px 6px; background: var(--orange-100); color: var(--green-
 .legal-body p { margin: 0 0 14px; font-size: 16px; line-height: 1.6; }
 .legal-body .bg-note { margin-bottom: 8px; }
 .legal-body a { text-decoration: underline; text-underline-offset: 3px; }
+
+
+/* ===== Home page refresh: card, project panel and hover updates (from design/prototype, rounds 1 and 2) ===== */
+:root {
+  /* spacing scale, 8 px base */
+  --s-1: 8px; --s-2: 16px; --s-3: 24px; --s-4: 32px; --s-6: 48px; --s-8: 64px; --s-12: 96px; --s-16: 128px;
+  /* type scale: display, section, sub-display, heading, sub-heading, lead, body, label */
+  --t-display: clamp(56px, 6.7vw, 96px);
+  --t-section: clamp(44px, 5vw, 72px);
+  --t-sub: clamp(36px, 3.4vw, 48px);
+  --t-heading: clamp(22px, 2.2vw, 32px);
+  --t-lead: 18px;
+  --t-body: 16px;
+  --t-label: 12px;
+}
+
+/* 1. Type scale: 16 sizes in use today, 9 proposed */
+.hero h1, .contact h2 { font-size: var(--t-display); }
+.about h2, .focus-intro h2, .principles h2 { font-size: var(--t-section); line-height: 1.04; }
+.brand-info h3, .statement-track span { font-size: var(--t-sub); line-height: 1.05; }
+.director h3, .brand-highlights strong { font-size: var(--t-heading); }
+.brand-highlights strong { font-size: 20px; }
+.hero-bottom p, .focus-intro p, .brand-info > p:not(.brand-overline) { font-size: var(--t-lead); }
+.about-copy p, .director p, .brand-highlights span { font-size: var(--t-body); }
+.section-kicker, .company-detail, .brand-overline, .director > span, .director a, .footer-meta, .copyright { font-size: var(--t-label); }
+
+/* 2. Spacing scale: 110, 115, 130 and 150 px paddings become 96 and 128 */
+.section-pad { padding: var(--s-16) 7vw; }
+.about { padding-bottom: 0; }
+.about-grid { margin: var(--s-12) 0 var(--s-16); }
+.focus-intro { margin: var(--s-12) 0 var(--s-12); }
+.principles { padding: 0; min-height: 0; }
+.principles-content { padding: var(--s-16) 7vw var(--s-12); }
+.principles-content h2 { margin: var(--s-6) 0 var(--s-8); }
+.hero { padding: 176px 7vw var(--s-12); }
+
+/* 3. Hero art: starts below the header so the takes never run behind the navigation */
+.hero-art { top: 148px; right: 4vw; width: min(42vw, 600px); opacity: .7; }
+.hero-gu { margin: var(--s-3) 0 0; font-family: var(--font-gujarati); font-size: 22px; font-weight: 500; color: var(--green-700); }
+
+/* 4. Cards: square corners (open-frame language), one padding, mono index */
+.brand-highlights { gap: var(--s-2); }
+.brand-highlights a { position: relative; gap: var(--s-1); padding: var(--s-3); border-radius: 0; background: var(--blank-page); }
+.brand-highlights a::before, .brand-highlights a::after { content: ""; position: absolute; width: 8px; height: 8px; border: 1.5px solid var(--green-900); background: var(--blank-page); opacity: 0; transition: opacity .2s; }
+.brand-highlights a::before { top: -5px; left: -5px; }
+.brand-highlights a::after { right: -5px; bottom: -5px; }
+.brand-highlights a:hover::before, .brand-highlights a:hover::after, .brand-highlights a:focus-visible::before, .brand-highlights a:focus-visible::after { opacity: 1; }
+.brand-highlights a:hover, .brand-highlights a:focus-visible { background: var(--blank-page); }
+.card-index { font-family: var(--font-mono); font-stretch: 87.5%; font-weight: 500; font-size: 11px; letter-spacing: .02em; color: var(--green-700); }
+
+/* 5. Concept index: project cards for every concept, numbered */
+.concept-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); margin-top: var(--s-6); }
+.concept-card { display: grid; grid-template-columns: 200px 1fr; border: 1px solid var(--line); background: var(--blank-page); }
+.concept-card-art { position: relative; display: grid; place-items: center; min-height: 200px; border-right: 1px solid var(--line); color: var(--green-700); }
+.concept-card-art svg { width: 62%; }
+.concept-card-art--hatch { background-color: var(--draft); background-image: repeating-linear-gradient(-45deg, transparent 0 11px, rgba(91,125,112,.32) 11px 12px); }
+.concept-card-art .concept-no { position: absolute; left: var(--s-2); bottom: var(--s-2); padding: 4px 8px; background: var(--blank-page); font-family: var(--font-mono); font-stretch: 87.5%; font-weight: 500; font-size: 13px; color: var(--green-900); }
+.concept-card-art--hatch .concept-no { position: static; padding: 10px 14px; font-size: 28px; border: 1px solid var(--line); }
+.concept-no b { font-weight: inherit; color: var(--orange-600); }
+.concept-card-body { padding: var(--s-4); }
+.concept-stage { margin: 0 0 var(--s-2); font-family: var(--font-mono); font-stretch: 87.5%; font-weight: 500; font-size: 11px; letter-spacing: .02em; text-transform: uppercase; color: var(--green-700); }
+.concept-card h3 { margin: 0 0 var(--s-1); font-size: var(--t-heading); font-weight: 600; letter-spacing: -.01em; }
+.concept-card-body > p:last-child { margin: 0; font-size: var(--t-body); color: var(--green-700); }
+.concept-card a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 6. Watermark: the takes, never the symbol */
+.contact > .contact-watermark { position: absolute; z-index: 0; width: min(70vw, 900px); color: var(--green-300); opacity: .16; pointer-events: none; }
+.contact-watermark svg { width: 100%; }
+
+/* 7. Colour break between contact and footer (both green): a guide line with nodes */
+.footer-rule { position: relative; z-index: 3; height: 1px; background: var(--green-500); color: var(--green-300); }
+.footer-rule .node { position: absolute; top: -4.5px; background: var(--green-900); }
+.footer-rule .node:first-child { left: 7vw; }
+.footer-rule .node:last-child { right: 7vw; }
+.footer-rule + .site-footer { border-top: 0; padding-top: var(--s-8); }
+
+@media (max-width: 820px) {
+  .section-pad { padding: var(--s-12) 24px; }
+  .hero { padding: 132px 24px var(--s-8); }
+  .hero-art { top: 110px; right: -30vw; width: 90vw; }
+  .principles-content { padding: var(--s-12) 24px; }
+  .concept-index { grid-template-columns: 1fr; }
+  .concept-card { grid-template-columns: 1fr; }
+  .concept-card-art { min-height: 160px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .footer-rule .node:first-child { left: 24px; }
+  .footer-rule .node:last-child { right: 24px; }
+}
+
+/* ===== Revision 2 (feedback, 8 December 2026) ===== */
+
+/* Motion tokens: short, eased, one property at a time */
+:root { --ease: cubic-bezier(.2, .7, .2, 1); --t-fast: .2s; --t-med: .35s; }
+
+/* A. Hero: heading and body share one left edge */
+.hero-bottom { padding-left: 0; width: min(100%, 1050px); }
+.text-link span { display: inline-block; transition: transform var(--t-fast) var(--ease); }
+.text-link:hover span, .text-link:focus-visible span { transform: translateY(3px); }
+
+/* B. Connect: orange tint on hover, nothing else changes */
+.nav-cta { transition: background-color var(--t-fast) var(--ease); }
+.nav-cta:hover, .nav-cta:focus-visible { background: var(--orange-100); color: var(--green-900); }
+.contact-button { transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
+.contact-button:hover, .contact-button:focus-visible { background: var(--orange-200); border-color: var(--orange-200); color: var(--green-900); }
+.contact-button i { transition: transform var(--t-fast) var(--ease); }
+.contact-button:hover i { transform: translate(2px, -2px); }
+
+/* C. Brand block fits one screen (viewport minus the fixed header) */
+.brand-feature { min-height: 0; height: auto; align-items: stretch; overflow: hidden; }
+.brand-info { padding: var(--s-6) clamp(32px, 4vw, 64px); }
+/* short laptop screens: drop the card descriptions so the block still fits one view */
+@media (min-width: 821px) and (max-height: 860px) {
+  .brand-highlights span:not(.card-index) { display: none; }
+  .brand-info { padding-top: var(--s-4); padding-bottom: var(--s-4); }
+  .brand-art-logo { width: 80px; height: 80px; }
+}
+.brand-overline { margin-bottom: var(--s-3); }
+.brand-title { display: flex; flex-direction: column; gap: var(--s-2); margin: 0 0 var(--s-2); font-size: clamp(40px, 3.6vw, 56px); }
+.title-no { align-self: flex-start; padding: 4px 10px; border: 1px solid var(--line); border-left: 3px solid var(--orange-200); background: var(--blank-page); font-family: var(--font-mono); font-stretch: 87.5%; font-weight: 500; font-size: 20px; letter-spacing: 0; line-height: 1.2; color: var(--green-900); }
+.title-no b { font-weight: inherit; color: var(--orange-600); }
+.brand-info > p:not(.brand-overline) { font-size: var(--t-body); }
+.brand-highlights { margin-top: var(--s-3); gap: 12px; }
+.brand-highlights a { padding: var(--s-2) 18px; }
+.brand-highlights strong { font-size: 18px; }
+.brand-highlights span:not(.card-index) { font-size: 14.5px; line-height: 1.45; }
+.brand-link { margin-top: var(--s-3); }
+
+/* D. P.S. Coffee link panel: logo plus the Nº 001 text layer, left side */
+.brand-art-link { position: relative; gap: var(--s-3); text-decoration: none; cursor: pointer; }
+.brand-art-link .brand-art-plate { transition: transform var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease); }
+.brand-art-logo { width: 104px; height: 104px; border-radius: 16px; }
+.brand-art-link .brand-art-number { font-size: clamp(40px, 4.4vw, 64px); }
+.brand-art-cta { display: inline-flex; gap: 12px; align-items: center; padding: 10px 16px; background: var(--blank-page); border: 1px solid var(--line); font-family: var(--font-mono); font-stretch: 87.5%; font-weight: 500; font-size: 12px; letter-spacing: .02em; text-transform: uppercase; color: var(--green-900); transition: background-color var(--t-fast) var(--ease); }
+.brand-art-cta i { font-style: normal; transition: transform var(--t-fast) var(--ease); }
+.brand-art-link:hover .brand-art-plate, .brand-art-link:focus-visible .brand-art-plate { transform: translateY(-4px); box-shadow: 0 10px 0 -4px var(--green-300); }
+.brand-art-link:hover .brand-art-cta, .brand-art-link:focus-visible .brand-art-cta { background: var(--orange-100); }
+.brand-art-link:hover .brand-art-cta i, .brand-art-link:focus-visible .brand-art-cta i { transform: translate(2px, -2px); }
+
+/* E. Accent colours from the palette's own tints (no new hues) */
+.brand-highlights li:nth-child(odd) a:hover, .brand-highlights li:nth-child(odd) a:focus-visible { background: var(--green-100); }
+.brand-highlights li:nth-child(even) a:hover, .brand-highlights li:nth-child(even) a:focus-visible { background: var(--orange-100); }
+.statement-track i:nth-of-type(3n+2) { color: var(--orange-200); }
+.about .section-kicker span, .contact .eyebrow { color: var(--orange-200); }
+.director { transition: background-color var(--t-med) var(--ease); }
+.director:hover { background: linear-gradient(90deg, var(--orange-100), transparent 70%); }
+.concept-index { grid-template-columns: 1fr; }
+.concept-card { grid-template-columns: 200px 1fr; background: var(--green-100); }
+.concept-card-art { min-height: 140px; }
+
+/* F. Hover motion: cards lift, links underline, arrows nudge */
+.brand-highlights a { transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
+.brand-highlights a:hover, .brand-highlights a:focus-visible { transform: translateY(-3px); }
+.brand-link span, .director a span { display: inline-block; transition: transform var(--t-fast) var(--ease); }
+.brand-link:hover span, .director a:hover span { transform: translateX(3px); }
+.footer-links a, .footer-meta a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; border-bottom: 0; transition: background-size var(--t-med) var(--ease), color var(--t-fast); }
+.footer-links a:hover, .footer-meta a:hover { background-size: 100% 1px; }
+
+/* G. Footer: logo and symbol mirror each other, every text line centred */
+.site-footer { grid-template-columns: minmax(140px, 1fr) minmax(0, auto) minmax(140px, 1fr); grid-template-rows: auto auto; align-items: center; row-gap: var(--s-4); padding: var(--s-6) 4vw var(--s-4); }
+.footer-rule + .site-footer { padding-top: var(--s-8); }
+.footer-brand { justify-self: start; }
+.footer-brand img { width: 140px; }
+.footer-symbol { justify-self: end; width: 72px; height: 72px; opacity: .9; transition: transform var(--t-med) var(--ease); }
+.footer-symbol:hover { transform: rotate(-4deg); }
+.footer-center { justify-items: center; text-align: center; }
+.footer-meta { justify-content: center; }
+.footer-links { justify-content: center; }
+.copyright { grid-column: 1 / -1; justify-self: stretch; text-align: center; padding-top: var(--s-3); border-top: 1px solid rgba(242,239,232,.15); }
+
+@media (max-width: 820px) {
+  .brand-feature { height: auto; max-height: none; }
+  .brand-art-link { min-height: 0; padding: var(--s-3); flex-direction: column; align-items: stretch; gap: 12px; }
+  .brand-art-link .brand-art-plate { grid-template-columns: auto 1fr; justify-items: start; align-items: center; gap: 2px 16px; padding: 14px; }
+  .brand-art-link .brand-art-logo { width: 56px; height: 56px; border-radius: 10px; grid-row: span 2; }
+  .brand-art-link .brand-art-number { font-size: 32px; white-space: nowrap; align-self: end; }
+  .brand-art-link .brand-art-name { font-size: 11px; align-self: start; }
+  .brand-art-cta { justify-content: space-between; padding: 10px 14px; }
+  .brand-info { padding: var(--s-4) 20px; }
+  .brand-title { font-size: 40px; }
+  .brand-highlights { grid-template-columns: 1fr 1fr; }
+  .brand-highlights span:not(.card-index) { display: none; }
+  .brand-actions { gap: 0 24px; }
+  .concept-card { grid-template-columns: 1fr; }
+  .site-footer { grid-template-columns: 1fr 1fr; padding: var(--s-6) 24px var(--s-3); }
+  .footer-center { grid-column: 1 / -1; grid-row: 2; justify-items: center; }
+  .footer-meta { flex-direction: column; align-items: center; }
+  .footer-symbol { width: 56px; height: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-highlights a:hover, .brand-art-link:hover .brand-art-plate, .footer-symbol:hover { transform: none; }
+}
